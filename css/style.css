@@ -1,0 +1,107 @@
+/* Clinic Records - look and print layout */
+  :root { --bg:#f4f6f8; --card:#fff; --ink:#1d2733; --muted:#5d6b7a; --line:#d8dee5; --brand:#0f6e8c; --brand-dark:#0a5068; --bad:#b3261e; --gpay:#c0262d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 "Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg) url("../images/dental-bg.svg") repeat; background-size:360px; background-attachment:fixed; min-height:100vh; display:flex; flex-direction:column; }
+  a { color:var(--brand); }
+  header.top { background:var(--brand); color:#fff; padding:.55rem 1rem; font-weight:700; font-size:1.15rem; }
+  .site-footer { margin-top:2rem; background:var(--brand-dark); color:#dbe7ee; font-size:.85rem; }
+  .foot-main { padding:.6rem 1.5rem; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+  .foot-logo { width:30px; height:30px; border-radius:50%; background:#fff; padding:2px; }
+  .foot-title { color:#fff; font-weight:700; font-size:.9rem; }
+  .foot-sub { opacity:.85; font-size:.78rem; }
+  .foot-motto { font-style:italic; font-size:.9rem; color:#f3c74b; font-weight:600; }
+  .foot-bottom { padding:.25rem 1.5rem .5rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; font-size:.78rem; }
+  .foot-bottom strong { color:#fff; }
+  .foot-bottom { align-items:flex-end; }
+  .foot-dev { display:inline-flex; align-items:center; gap:.6rem; }
+  .foot-company { height:46px; border-radius:6px; }
+  .head-right { display:inline-flex; align-items:center; gap:1rem; }
+  .powered { display:inline-flex; align-items:center; gap:.5rem; font-size:.78rem; font-weight:400; opacity:.95; }
+  .powered img { height:38px; border-radius:6px; }
+  .foot-powered { font-size:.78rem; opacity:.85; letter-spacing:.02em; }
+  .foot-dev-text { display:flex; flex-direction:column; line-height:1.3; text-align:left; }
+  .foot-dev-text small { opacity:.8; font-size:.78rem; } .foot-dev-text strong { color:#fff; font-size:.95rem; } .foot-dev-text em { color:#d4c3ff; font-style:normal; font-weight:600; font-size:.8rem; }
+  header.top { display:flex; justify-content:space-between; align-items:center; }
+  body.locked #nav, body.locked #filebar, body.locked .logout { display:none !important; }
+  .login-card { max-width:380px; margin:3rem auto; text-align:center; } .login-card form { text-align:left; }
+  .login-logo { width:96px; height:96px; }
+  header.top a { color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:.5rem; }
+  header.top .logo { width:36px; height:36px; border-radius:50%; background:#fff; padding:2px; }
+  nav.main { display:flex; flex-wrap:wrap; gap:2px; padding:0 .5rem; background:var(--brand-dark); }
+  nav.main a { color:#fff; text-decoration:none; padding:.65rem .85rem; font-weight:600; }
+  nav.main a.on, nav.main a:hover { background:rgba(255,255,255,.2); }
+  main { max-width:1200px; width:100%; box-sizing:border-box; margin:0 auto; padding:1rem; flex:1 0 auto; }
+  h1 { font-size:1.45rem; margin:.25rem 0 1rem; } h2 { font-size:1.15rem; margin:1.25rem 0 .5rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem; margin-bottom:1rem; }
+  .btn { display:inline-block; border:1px solid var(--brand); background:var(--brand); color:#fff; padding:.6rem 1rem; border-radius:6px;
+         font:inherit; font-weight:600; text-decoration:none; cursor:pointer; min-height:44px; }
+  .btn:hover { background:var(--brand-dark); } .btn.light { background:#fff; color:var(--brand); }
+  .btn.small { padding:.3rem .6rem; min-height:0; font-size:.9rem; } .btn.danger { background:var(--bad); border-color:var(--bad); }
+  .btn.big { font-size:1.1rem; padding:.9rem 1.3rem; }
+  .actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0 1rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card); }
+  th, td { padding:.45rem .6rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#eef2f5; font-size:.9rem; } td.num, th.num { text-align:right; white-space:nowrap; }
+  tr.total td { font-weight:700; background:#f7f9fa; } tr.removed td { color:#999; text-decoration:line-through; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin-bottom:1rem; }
+  .gpay { color:var(--gpay); font-weight:700; } .muted { color:var(--muted); } small.help { display:block; color:var(--muted); font-size:.85rem; }
+  .flash { padding:.7rem 1rem; border-radius:6px; margin-bottom:1rem; background:#e3f4e8; border:1px solid #b6dfc3; font-weight:600; }
+  .flash.error { background:#fde2e1; border-color:#f3b6b2; }
+  .field { margin-bottom:.85rem; } .field > label { display:block; font-weight:600; margin-bottom:.25rem; }
+  .field.required > label::after { content:" *"; color:var(--bad); }
+  .form-grid { display:grid; gap:0 1rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .choices { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; } .choices label { display:inline-flex; gap:.4rem; align-items:center; padding:.35rem 0; font-size:1.05rem; }
+  input[type=text], input[type=password], input[type=tel], input[type=number], input[type=date], input[type=month], input[type=search], select, textarea {
+    width:100%; font:inherit; padding:.55rem .6rem; border:1px solid #b8c2cc; border-radius:6px; background:#fff; min-height:44px; }
+  input[type=radio], input[type=checkbox] { width:1.25rem; height:1.25rem; }
+  input:focus, select:focus { outline:3px solid #9ed3e4; border-color:var(--brand); }
+  .has-error input, .has-error select { border-color:var(--bad); } .error { color:var(--bad); font-weight:600; }
+  .tabs { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.8rem; align-items:center; }
+  .tabs a.tab { padding:.5rem 1rem; border:1px solid var(--brand); border-radius:99px; text-decoration:none; font-weight:600; }
+  .tabs a.tab.on { background:var(--brand); color:#fff; }
+  .picked { background:#e8f4f8; border:1px solid #b7dbe7; border-radius:8px; padding:.7rem 1rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+  .results button { display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:6px; padding:.55rem .8rem; margin:.3rem 0; font:inherit; cursor:pointer; }
+  .results button:hover { background:#e8f4f8; }
+  .warn { background:#fff1d6; border:1px solid #f0d08f; border-radius:8px; padding:.75rem 1rem; margin:.5rem 0 1rem; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:10; padding:1rem; }
+  .modal { background:#fff; border-radius:10px; padding:1.25rem; max-width:480px; width:100%; }
+  .print-only { display:none; }
+  .filebar { padding:.55rem 1.2rem; font-size:.95rem; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+  .filebar.ok { background:#e6f4ea; color:#1e5e2e; } .filebar.warn { background:#fff4d6; } .filebar.bad { background:#fde3e3; }
+  @page { margin:0; }   /* no margin = Chrome prints no date, title or web address on the page */
+    /* doctor's note: tap buttons and tooth chart */
+  .note-helper details { border:1px dashed var(--line); border-radius:8px; padding:.5rem .8rem; margin:.2rem 0 .8rem; background:#fbfdfe; }
+  .note-helper summary { cursor:pointer; }
+  .note-title { font-weight:600; font-size:.9rem; margin:.7rem 0 .3rem; color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .chip { border:1px solid var(--brand); background:#fff; color:var(--brand); border-radius:999px; padding:.35rem .8rem; font-size:.92rem; cursor:pointer; }
+  .chip:hover { background:#e6f2f6; }
+  .teeth { display:inline-block; }
+  .teeth-row { display:flex; } .teeth-row:first-of-type .teeth-half, .teeth-row + .teeth-row .teeth-half { padding:3px 6px; }
+  .teeth-row:nth-of-type(2) .teeth-half { border-bottom:2px solid var(--muted); }
+  .teeth-half { display:flex; gap:3px; } .teeth-half.right { border-right:2px solid var(--muted); }
+  .teeth-label { display:flex; justify-content:space-between; font-size:.75rem; color:var(--muted); padding:0 4px; }
+  .tooth { width:2.1rem; height:2.1rem; border:1px solid var(--line); border-radius:6px; background:#fff; font-size:.85rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+  .tooth.on { background:var(--brand); color:#fff; border-color:var(--brand); }
+  /* printable tick slip */
+  .slip { border:1.5px solid #333; padding:10px 14px; margin-bottom:14px; background:#fff; page-break-inside:avoid; font-size:13px; }
+  .slip-head { text-align:center; border-bottom:1px solid #999; padding-bottom:4px; margin-bottom:6px; }
+  .slip-lines { display:flex; gap:1.5rem; margin:.45rem 0; flex-wrap:wrap; }
+  .slip-cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px 14px; }
+  .slip .tick { margin:2px 0; white-space:nowrap; } .slip .note-title { margin:.4rem 0 .2rem; } .slip .tooth { width:1.6rem; height:1.6rem; font-size:.7rem; cursor:default; }
+  @media print {
+    header.top, nav.main, .no-print, .flash { display:none !important; } .print-only { display:block; }
+    body { background:#fff; font-size:12px; display:block; min-height:0; } main { max-width:none; padding:12mm; }
+    .card, .table-wrap { border:none; padding:0; } th, td { padding:3px 5px; border:1px solid #999; }
+    th { background:#eee !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } tr { page-break-inside:avoid; }
+  }
+
+/* Dental / Vision switch (admin) and the Vision Center look */
+.mode-switch { display:inline-flex; background:rgba(255,255,255,.15); border-radius:999px; padding:3px; }
+.mode-switch:empty { display:none; }
+.mode-switch a { color:#fff; text-decoration:none; font-weight:600; font-size:.9rem; padding:.35rem .9rem; border-radius:999px; }
+.mode-switch a.on { background:#fff; color:var(--brand-dark); }
+.who { font-weight:400; opacity:.8; margin-left:.25rem; }
+.who:empty { display:none; }
+.who::before { content:"("; } .who::after { content:")"; }
+body.vision { background-image:url("../images/eye-bg.svg"); }

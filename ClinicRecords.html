@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Records</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<!--
+  Clinic Records. Open this file in Google Chrome or Microsoft Edge.
+  Keep the css and js folders next to it. Records are saved inside this browser on this computer.
+  Save a backup file every day (Backup page).
+-->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top no-print"><a href="#/" id="clinic-name"><img src="images/logo.png" alt="" class="logo"> Clinic Records</a><span class="head-right"><span class="mode-switch" id="switch"></span><span class="powered"><span>Co-powered by</span><img src="images/rupeebiz.png" alt="RupeeBiz"></span><button type="button" class="btn small light logout" data-act="logout">Log out <span id="who" class="who"></span></button></span></header>
+<nav class="main no-print" id="nav"></nav>
+<div id="filebar" class="no-print"></div>
+<main id="app"><p>Loading...</p></main>
+<footer class="site-footer no-print">
+  <div class="foot-bottom">
+    <span>&copy; 2026 Lions Club of Airoli Charitable Trust</span>
+    <span class="foot-motto">&ldquo;We Serve&rdquo;</span>
+    <div class="foot-dev">
+      <span class="foot-dev-text"><strong>Sangeeta Baraskar</strong><em>Co-founder, RupeeBiz</em></span>
+    </div>
+  </div>
+</footer>
+<div id="modal-root"></div>
+<script src="js/storage.js"></script>
+<script src="js/datafile.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/cloud-config.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/rates.js"></script>
+<script src="js/helpers.js"></script>
+  <script src="js/excel.js"></script>
+<script src="js/router.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/notes.js"></script>
+<script src="js/pages/today.js"></script>
+<script src="js/pages/books.js"></script>
+<script src="js/pages/tests.js"></script>
+<script src="js/pages/expenses.js"></script>
+<script src="js/pages/patients.js"></script>
+<script src="js/pages/month.js"></script>
+<script src="js/pages/doctors.js"></script>
+<script src="js/pages/backup.js"></script>
+  <script src="js/pages/ratelist.js"></script>
+<script src="js/pages/vision.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

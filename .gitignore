@@ -1,0 +1,7 @@
+# Patient records must never go to GitHub
+clinic-data.json
+backups/
+*.backup.json
+clinic-backup-*.json
+clinic-before-*.json
+node_modules/

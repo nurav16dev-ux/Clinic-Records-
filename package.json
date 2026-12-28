@@ -1,0 +1,9 @@
+{
+  "name": "clinic-records",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dental clinic records. Double-click Start Clinic.bat, or run: npm start",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
