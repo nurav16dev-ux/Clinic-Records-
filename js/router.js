@@ -48,7 +48,7 @@ function renderMenu() {
   $("#switch").innerHTML = UNLOCKED && isAdmin() ? `<a href="#/" class="${vision ? "" : "on"}">🦷 Dental</a><a href="#/v" class="${vision ? "on" : ""}">👁 Vision</a>` : "";
   $("#who").textContent = UNLOCKED ? CURRENT : "";
   const p = "/" + route().parts.join("/"), admin = isAdmin() ? [["#/rates", "Rate list", p === "/rates"], ["#/users", "Logins", p === "/users"], ["#/backup", "Backup", p === "/backup"]] : [];
-  const links = vision ? [["#/v", "Today", p === "/v"], ["#/v/opd", "OPD", p.startsWith("/v/opd")], ["#/v/glasses", "Glasses orders", p.startsWith("/v/glass")],
+  const links = vision ? [["#/v", "Today", p === "/v"], ["#/v/opd", "OPD", p.startsWith("/v/opd")], ["#/v/glasses", "Glasses orders", p.startsWith("/v/glass")], ["#/v/expenses", "Expenses", p.startsWith("/v/expense")],
       ["#/v/month", "Monthly summary", p === "/v/month"], ["#/v/settings", "Settings", p === "/v/settings"], ...admin.filter(a => a[1] === "Logins")]
     : [["#/", "Today", p === "/" || p === "/day"], ["#/book/opd", "OPD", p.includes("opd")], ["#/book/treatment", "Treatment", p.includes("treatment")],
     ["#/tests", "Tests", p.startsWith("/test")], ["#/expenses", "Expenses", p.startsWith("/expense")], ["#/patients", "Patients", p.startsWith("/patient")],

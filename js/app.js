@@ -12,6 +12,7 @@ document.addEventListener("submit", async ev => {
       case "vopd": await saveVisionOpd(f); break;
       case "vglass": await saveGlasses(f); break;
       case "vpay": await saveGlassesBalance(f); break;
+      case "vexpense": await saveVisionExpense(f); break;
       case "vsettings": {
         const v = formData(f), e = {};
         if (!v.visionName) e.visionName = "Enter the name.";
